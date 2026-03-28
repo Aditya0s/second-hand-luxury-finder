@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LUXE RESALE — Second-Hand Luxury Finder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"/>
+</head>
+<body>
+
+  <!-- ── NOISE OVERLAY ── -->
+  <div class="noise"></div>
+
+  <!-- ── HEADER ── -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-mark">✦</span>
+        <span class="logo-text">LUXE<em>RESALE</em></span>
+      </div>
+      <nav class="header-nav">
+        <a href="#">About</a>
+        <a href="#">Wishlist <span id="wishlist-count" class="badge">0</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ── HERO ── -->
+  <section class="hero">
+    <div class="hero-bg-text" aria-hidden="true">LUXURY</div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Authenticated Second-Hand</p>
+      <h1 class="hero-headline">
+        Find <em>Luxury</em>.<br/>Pay Less.
+      </h1>
+      <p class="hero-sub">Search thousands of pre-loved designer pieces across global marketplaces — powered by AI.</p>
+
+      <form class="search-form" id="searchForm">
+        <div class="search-box">
+          <span class="search-icon">✦</span>
+          <input
+            type="text"
+            id="searchInput"
+            class="search-input"
+            placeholder="e.g. Gucci bag under ₹50,000  •  Rolex watch under $3000  •  Louis Vuitton wallet"
+            autocomplete="off"
+          />
+          <button type="submit" class="search-btn">
+            <span class="btn-text">Search</span>
+            <span class="btn-arrow">→</span>
+          </button>
+        </div>
+
+        <!-- Quick pills -->
+        <div class="quick-tags">
+          <button type="button" class="tag" data-q="Gucci bag used">Gucci Bags</button>
+          <button type="button" class="tag" data-q="Rolex watch pre-owned">Rolex Watches</button>
+          <button type="button" class="tag" data-q="Louis Vuitton wallet second hand">LV Wallets</button>
+          <button type="button" class="tag" data-q="Hermès scarf used">Hermès Scarves</button>
+          <button type="button" class="tag" data-q="Chanel shoes pre-owned">Chanel Shoes</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ── FILTERS (visible after search) ── -->
+  <section class="filters-bar" id="filtersBar" style="display:none">
+    <div class="filters-inner">
+      <label class="filter-label">Filter by:</label>
+
+      <select id="filterBrand" class="filter-select">
+        <option value="">All Brands</option>
+        <option>Gucci</option><option>Louis Vuitton</option><option>Chanel</option>
+        <option>Hermès</option><option>Prada</option><option>Rolex</option>
+        <option>Dior</option><option>Balenciaga</option><option>Versace</option>
+      </select>
+
+      <select id="filterCondition" class="filter-select">
+        <option value="">All Conditions</option>
+        <option>New</option><option>Like New</option><option>Very Good</option>
+        <option>Good</option><option>Acceptable</option>
+      </select>
+
+      <select id="filterSort" class="filter-select">
+        <option value="default">Sort: Relevant</option>
+        <option value="price-asc">Price: Low → High</option>
+        <option value="price-desc">Price: High → Low</option>
+      </select>
+
+      <span id="resultCount" class="result-count"></span>
+    </div>
+  </section>
+
+  <!-- ── AI BADGE ── -->
+  <div class="ai-banner" id="aiBanner" style="display:none">
+    <div class="ai-banner-inner">
+      <span class="ai-icon">✦</span>
+      <span id="aiBannerText">AI enhanced your search</span>
+    </div>
+  </div>
+
+  <!-- ── RESULTS ── -->
+  <main class="results-section" id="resultsSection" style="display:none">
+    <div class="results-grid" id="resultsGrid"></div>
+  </main>
+
+  <!-- ── LOADER ── -->
+  <div class="loader-overlay" id="loaderOverlay" style="display:none">
+    <div class="loader-box">
+      <div class="loader-ring"></div>
+      <p class="loader-text">Curating pieces<span class="dots"></span></p>
+    </div>
+  </div>
+
+  <!-- ── EMPTY STATE ── -->
+  <div class="empty-state" id="emptyState" style="display:none">
+    <div class="empty-icon">✦</div>
+    <h3>No pieces found</h3>
+    <p>Try a different query or broaden your price range.</p>
+  </div>
+
+  <!-- ── WISHLIST TOAST ── -->
+  <div class="toast" id="toast"></div>
+
+  <!-- ── FOOTER ── -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span class="logo-text">LUXE<em>RESALE</em></span>
+      <p>Powered by eBay &amp; Gemini AI &nbsp;·&nbsp; Built for the discerning shopper</p>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
