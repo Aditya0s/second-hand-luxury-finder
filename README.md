@@ -5,6 +5,14 @@
 
 ---
 
+## 🌍 Live Demo
+
+🔗 https://secondhandluxury.onrender.com/
+
+Experience the application live and explore AI-powered luxury resale searches using real eBay listings.
+
+---
+
 ## 🖼️ Preview
 
 Dark editorial luxury aesthetic · Black & Gold · Cormorant Garamond typography  
